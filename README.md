@@ -5,69 +5,102 @@
 [![Python](https://img.shields.io/badge/python-3.10+-blue)](https://www.python.org/)
 [![Data Extraction](https://img.shields.io/badge/purpose-data--extraction-orange)](#)
 
-**Extract software alternatives from AlternativeTo with GitHub stars, ratings, pricing models, and license types.** Perfect for software research, competitive analysis, and open source discovery.
+**Extract software alternatives with license/platform filters.** Get GitHub metrics, ratings, comments, features & app store links from AlternativeTo.net. Filter by license (free, open source, commercial) and platform (Windows, Linux, Mac, Android, iPhone).
 
 ---
 
 ## What is AlternativeTo Data Scraper?
 
-**AlternativeTo Data Scraper** is a powerful tool for extracting **software alternatives and comparisons** from AlternativeTo.net. Retrieve comprehensive data including software names, descriptions, GitHub metrics (stars, forks, contributors), ratings, pricing models (free, freemium, paid), license types, and user counts. Ideal for building software directories, competitive intelligence, and finding open source alternatives.
+**AlternativeTo Data Scraper** is a specialized tool for extracting **software alternatives and comparisons** from AlternativeTo.net. Retrieve comprehensive data including software names, descriptions, GitHub metrics (stars, forks, issues), ratings, pricing models, license types, platform filters, and user comments. Ideal for competitive intelligence, market research, and finding open source alternatives.
 
 ## Why Use AlternativeTo Data Scraper?
 
 ### Business Use Cases:
-- **Competitive Analysis** - Compare your software against all listed alternatives
-- **Market Research** - Identify gaps in the software market
-- **Open Source Discovery** - Find GitHub repositories with high engagement
-- **Software Directory Building** - Create comprehensive software databases
-- **Lead Generation** - Identify potential customers of competing software
-- **Investment Research** - Analyze software trends and popularity metrics
+- **Competitive Intelligence** - Track software alternatives, ratings, and features
+- **Market Research** - Map complete software market landscapes by license type and platform
+- **Open Source Discovery** - Find open source alternatives to commercial tools
+- **Mobile App Research** - Discover Android and iPhone alternatives for any app
+- **Lead Generation** - Find potential customers actively searching for product alternatives
+- **Product Discovery** - Research categories and emerging developer tools
+- **Sales Intelligence** - Extract pricing strategies and market positioning data
+- **Investment Research** - Analyze GitHub stars, engagement, and market traction
 
 ## How to Scrape AlternativeTo
 
 1. **Open the [AlternativeTo Data Scraper on Apify](https://apify.com/devcake/alternativeto-data-scraper)**
-2. **Enter software names** or AlternativeTo URLs
-3. **Select data to include** (GitHub metrics, ratings, pricing)
-4. **Click "Start"** and wait for extraction
-5. **Download data** with comprehensive software metadata
+2. **Enter software URL** (e.g., `https://alternativeto.net/software/sublime-text/`)
+3. **Select filters** (optional) - License type, platforms, include details
+4. **Set max pages** (1-5, ~12 items per page)
+5. **Click "Start"** and get software alternatives in JSON format
 
-**Pro Tip**: Use this scraper to build a comprehensive software database by scraping multiple software categories and their alternatives.
+**Pro Tip**: Use license filters and platform filters to get targeted results and reduce costs. Start with `includeDetails: false` and `maxPages: 1` to test, then scale up.
 
 ## Features
 
-✅ **GitHub Integration** - Extract stars, forks, contributors, and repository URLs
+### Basic Data (Always Included)
+- **Product Info** - Name, slug, URL, description, icon
+- **Popularity Metrics** - Likes count, alternatives count, user ratings
+- **Classification** - License type (Free, Open Source, Freemium), platforms, categories
+- **Quick Stats** - Reviews count, comments count
+- **User Comments** - User opinions and feedback from the list page
 
-✅ **Rating Data** - Get user ratings and review counts
+### Detailed Data (Optional)
+- **Company Intel** - Developer name, origin country, official website, social links
+- **GitHub Stats** - Stars, forks, open issues for developer tools
+- **App Distribution** - App store links for iOS, Android, and desktop downloads
+- **Technical Details** - Programming languages, supported UI languages
+- **Engagement Metrics** - Reviews, comments, news articles counts
+- **Feature List** - Complete list of software features and tags
 
-✅ **Pricing Models** - Identify free, freemium, paid, and open source licenses
-
-✅ **User Counts** - Extract user numbers when available
-
-✅ **Category Tags** - Retrieve software categories and labels
-
-✅ **Alternative Lists** - Get complete lists of software alternatives
-
-✅ **Bulk Extraction** - Process multiple software pages in one run
+### Advanced Filtering
+- **License Filter** - Filter by `free`, `opensource`, `commercial`
+- **Platform Filter** - Filter by `windows`, `linux`, `mac`, `android`, `iphone` (up to 3 simultaneously)
 
 ## Pricing
 
-| Plan | Price | Events |
-|------|-------|--------|
-| Pay-per-event | **Custom** | Per software page |
+**Pay-per-event (PPE) pricing** - you only pay for what you use:
 
-**Try it free** with Apify's trial credits!
+| Event | Price |
+|-------|-------|
+| **Actor Start** | $0.002 |
+| **List Item** | $0.008 |
+| **Detailed Item** | $0.015 |
 
-## Input Example
+### Cost Examples
+- Extract 100 alternatives (basic): ~$0.82
+- Extract 100 alternatives (detailed): ~$1.52
+- Extract 500 alternatives (basic): ~$4.02
 
+## Input
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `url` | string | ✅ Yes | Full AlternativeTo.net URL (e.g., `https://alternativeto.net/software/sublime-text/`) |
+| `includeDetails` | boolean | No | Enable detailed extraction (30+ fields) |
+| `license` | string | No | Filter: `""` (all), `"free"`, `"opensource"`, `"commercial"` |
+| `platforms` | array | No | Filter by platforms (max 3): `["windows"]`, `["linux"]`, `["mac"]`, `["android"]`, `["iphone"]` |
+| `maxPages` | integer | No | Maximum list pages (1-5, ~12 items per page) |
+| `proxyConfiguration` | object | No | Apify proxy configuration with dropdown menu |
+
+### Filter Examples
+
+**Find open source alternatives for Windows + Linux:**
 ```json
 {
-  "softwareNames": ["Photoshop", "VS Code", "Slack"],
-  "includeGitHubData": true,
-  "includeRatings": true,
-  "maxAlternatives": 50,
-  "proxy": {
-    "useApifyProxy": true
-  }
+  "url": "https://alternativeto.net/software/sublime-text/",
+  "license": "opensource",
+  "platforms": ["windows", "linux"],
+  "maxPages": 2
+}
+```
+
+**Find commercial alternatives for Mac only:**
+```json
+{
+  "url": "https://alternativeto.net/software/photoshop/",
+  "license": "commercial",
+  "platforms": ["mac"],
+  "maxPages": 1
 }
 ```
 
@@ -75,55 +108,63 @@
 
 ```json
 {
-  "softwareName": "GIMP",
-  "url": "https://alternativeto.net/software/gimp",
-  "description": "GNU Image Manipulation Program",
-  "rating": 4.5,
-  "reviewCount": 2340,
-  "pricingModel": "Free",
-  "licenseType": "Open Source",
-  "userCount": "5M+",
-  "github": {
-    "repository": "https://github.com/GNOME/gimp",
-    "stars": 8420,
-    "forks": 1234,
-    "contributors": 567,
-    "lastUpdated": "2024-01-10"
+  "source": {
+    "software": "sublime-text",
+    "alternatives_found": 65,
+    "alternatives_scraped": 2
   },
-  "categories": ["Graphics", "Photo Editor", "Open Source"],
-  "likes": 15234
+  "items": [
+    {
+      "slug": "vim",
+      "name": "Vim",
+      "url": "https://alternativeto.net/software/vim/about/",
+      "description": "Vim (\"Vi IMproved\") is an advanced text editor...",
+      "likes": 1345,
+      "alternatives_count": 215,
+      "license": "Free, Open Source(GPL-2.0)",
+      "platforms": ["Mac", "Windows", "Linux", "BSD"],
+      "categories": ["Code Editor", "Text Editor"],
+      "origin": "Netherlands",
+      "comments": [
+        {"text": "Much more options than any other editor."},
+        {"text": "terminal-based, open-source, very fast."}
+      ]
+    }
+  ]
 }
 ```
 
 ## Related Actors
 
-| Actor | Description |
-|-------|-------------|
-| [Alibaba Products Scraper](https://github.com/Bahm9919/alibaba-products-scraper) | Scrape product listings |
-| [GlobalSources Products Scraper](https://github.com/Bahm9919/globalsources-products-scraper) | Extract product data for sourcing |
+| Actor | Description | Pricing |
+|-------|-------------|---------|
+| [Alibaba Products Scraper](https://github.com/devcake/alibaba-products-scraper) | Find profitable products with low MOQ | $0.005/supplier |
+| [Alibaba Supplier Scraper](https://github.com/devcake/alibaba-supplier-scraper) | Find verified suppliers & manufacturers | $0.005/supplier |
+| [GlobalSources Products Scraper](https://github.com/devcake/globalsources-products-scraper) | Source from 10M+ verified suppliers | $0.005/supplier |
+| [GlobalSources Supplier Scraper](https://github.com/devcake/globalsources-supplier-scraper) | 6-level verification data | $0.005/supplier |
 
 ## FAQ
 
-### Can I get GitHub repository data?
-Yes! When software has a linked GitHub repository, this scraper extracts stars, forks, contributors, and repository URL.
+### How do license filters work?
+Filter by license type to target specific segments: `free` (freemium, free-to-use), `opensource` (OSS with GPL, MIT, Apache), or `commercial` (paid proprietary software).
 
-### What software data can I extract?
-You can extract: software name, description, URL, ratings, review count, pricing model, license type, user count, GitHub metrics, categories, tags, and like counts.
+### Can I filter by platform?
+Yes! Select up to 3 platforms simultaneously: `windows`, `linux`, `mac`, `android`, or `iphone`. This helps with cross-platform market research.
 
-### How do I find alternatives for a specific software?
-Simply enter the software name (e.g., "Photoshop") and the scraper will extract all listed alternatives with their complete data.
+### What's the difference between basic and detailed mode?
+Basic mode returns list page data (name, likes, license, platforms). Detailed mode adds 30+ fields including GitHub stats, developer info, app store links, and feature lists.
 
-### Can I build a software directory?
-Yes! Use this scraper to extract data from multiple software categories and build a comprehensive software database with GitHub metrics and pricing information.
+### How many alternatives can I extract?
+Each page has ~12 items. With `maxPages: 5`, you can extract up to ~60 alternatives per software.
 
-### Is there a limit on how many alternatives I can extract?
-Set the `maxAlternatives` parameter to control how many alternatives are extracted per software. Some software have hundreds of alternatives listed.
+### Are GitHub metrics included?
+Yes! When available, detailed mode extracts GitHub stars, forks, and issues for every alternative.
 
 ## Get it on Apify
 
 [![Run on Apify](https://img.shields.io/badge/Run_on-Apify-informational?style=for-the-badge&logo=apify)](https://apify.com/devcake/alternativeto-data-scraper)
 
-**Start extracting software alternatives and GitHub metrics in minutes!**
+**Start extracting software alternatives in minutes!**
 
 ---
 
@@ -131,13 +172,20 @@ Set the `maxAlternatives` parameter to control how many alternatives are extract
 
 Check out my other scraping tools:
 
-- [Pinterest Search Scraper](https://github.com/Bahm9919/pinterest-search-scraper)
-- [Pinterest Board Scraper](https://github.com/Bahm9919/pinterest-board-scraper)
-- [Pinterest Profile Scraper](https://github.com/Bahm9919/pinterest-profile-scraper)
-- [Pinterest Pin Scraper](https://github.com/Bahm9919/pinterest-pin-scraper)
+### Pinterest Suite
+- [Pinterest Search Scraper](https://github.com/devcake/pinterest-search-scraper) - Search Pinterest by keywords
+- [Pinterest Board Scraper](https://github.com/devcake/pinterest-board-scraper) - Download complete boards
+- [Pinterest Profile Scraper](https://github.com/devcake/pinterest-profile-scraper) - Extract user profiles with emails
+- [Pinterest Pin Scraper](https://github.com/devcake/pinterest-pin-scraper) - Scrape pins with product data
+
+### E-Commerce Suite
+- [Alibaba Products Scraper](https://github.com/devcake/alibaba-products-scraper) - Find profitable products with low MOQ
+- [Alibaba Supplier Scraper](https://github.com/devcake/alibaba-supplier-scraper) - Find verified suppliers & manufacturers
+- [GlobalSources Products Scraper](https://github.com/devcake/globalsources-products-scraper) - Source from 10M+ verified suppliers
+- [GlobalSources Supplier Scraper](https://github.com/devcake/globalsources-supplier-scraper) - 6-level verification data
 
 ---
 
 **License**: MIT | **Author**: [@devcake](https://apify.com/u/devcake)
 
-[![GitHub stars](https://img.shields.io/github/stars/Bahm9919/alternativeto-data-scraper?style=social)](https://github.com/Bahm9919/alternativeto-data-scraper)
+[![GitHub stars](https://img.shields.io/github/stars/devcake/alternativeto-data-scraper?style=social)](https://github.com/devcake/alternativeto-data-scraper)
